@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #1d1d1f;
+  --color-lime: #d6ff3d;
+  --color-leaf: #0b6b45;
+  --color-forest: #0f2e22;
+  --color-mint: #e6f0e9;
+  --color-paper: #fbfaf7;
+  --color-olive: #3e4a1c;
+  --color-coral: #f9452d;
+  --color-sage: #dde6b4;
+  --color-stone: #ecece8;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Manrope, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Manrope, system-ui, sans-serif;
+  --font-hand: Caveat, 'Comic Sans MS', cursive;
+  --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+  --font-jakarta: 'Plus Jakarta Sans', Inter, -apple-system, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans font-normal text-ink antialiased;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 3.5rem;
+  }
+}
+
+/* Underline that wipes away on hover */
+@utility link-wipe {
+  position: relative;
+  display: inline-block;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.12em;
+    width: 100%;
+    height: clamp(2px, 0.06em, 6px);
+    background: currentColor;
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform 0.4s ease-in-out;
+  }
+  &:hover::after {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Section-to-section "flow" (driven by <FlowDivider/>) */
+[data-flowing] {
+  --flow-y: 72px;
+  translate: 0 calc((1 - var(--fin, 1)) * var(--flow-y) - var(--fout, 0) * var(--flow-y) * 0.6);
+  scale: calc(1 - (1 - var(--fin, 1)) * 0.05 - var(--fout, 0) * 0.07);
+  opacity: calc(1 - (1 - var(--fin, 1)) * 0.7 - var(--fout, 0) * 0.55);
+  border-radius: calc(((1 - var(--fin, 1)) + var(--fout, 0)) * 36px);
+  box-shadow:
+    0 -28px 60px -34px rgba(0, 0, 0, calc((1 - var(--fin, 1)) * 0.45)),
+    0 0 0 1px rgba(0, 0, 0, calc(((1 - var(--fin, 1)) + var(--fout, 0)) * 0.06));
+  will-change: translate, scale, opacity;
+}
+@media (max-width: 767px) {
+  [data-flowing] { --flow-y: 44px; }
+}
